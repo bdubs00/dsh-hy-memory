@@ -1,0 +1,26 @@
+[Unit]
+Description=Hy-Memory Cognitive Memory Sidecar for DeepSeek Harness (Qwen4 + embeddinggemma-2)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.dsh/hy-memory
+Environment=DSH_HY_MEMORY_DIR=%h/.dsh/hy-memory/data
+Environment=HY_MEMORY_HOME=%h/.dsh/hy-memory/data
+Environment=DSH_HY_MEMORY_HOST=127.0.0.1
+Environment=DSH_HY_MEMORY_PORT=8788
+Environment=MEMORY_MODE=pro
+Environment=MEMORY_LLM_BASE_URL=http://192.168.50.141:8000/v1
+Environment=MEMORY_LLM_MODEL=Qwen4-35B-A3B
+Environment=MEMORY_LLM_API_KEY=local
+Environment=MEMORY_EMBEDDER_BASE_URL=http://192.168.50.141:8000/v1
+Environment=MEMORY_EMBEDDER_MODEL=embeddinggemma-2
+Environment=MEMORY_EMBEDDER_API_KEY=local
+Environment=MEMORY_EMBEDDING_DIMS=768
+ExecStart=%h/.dsh/hy-memory/venv/bin/python %h/.dsh/hy-memory/server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
